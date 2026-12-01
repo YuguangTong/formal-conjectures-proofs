@@ -19,4 +19,3 @@ rev = "4b599b68087fb8e1720c03930e01ea5a1be1071c"
 
 [[lean_lib]]
 name = "FormalConjecturesProofs"
-globs = ["FormalConjecturesProofs.+"]
