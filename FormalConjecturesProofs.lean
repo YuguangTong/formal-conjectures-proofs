@@ -14,6 +14,7 @@ limitations under the License.
 import FormalConjecturesProofs.Arxiv2604_08040.CycA5
 import FormalConjecturesProofs.DegreeSeqTriangleFree.Lemma3
 import FormalConjecturesProofs.Erdos23.SmallCases
+import FormalConjecturesProofs.Erdos372
 import FormalConjecturesProofs.Erdos376
 
 /-!
