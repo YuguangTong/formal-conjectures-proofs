@@ -10,9 +10,11 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjectures.ErdosProblems.«372»
-import FormalConjecturesProofs.Erdos372.Lemmas
-import FormalConjecturesProofs.Erdos372.Proof
+module
+
+public import FormalConjectures.ErdosProblems.«372»
+public import FormalConjecturesProofs.Erdos372.Lemmas
+public import FormalConjecturesProofs.Erdos372.Proof
 
 /-!
 # Erdős Problem 372 (Balog's Theorem)
@@ -41,6 +43,9 @@ For `m ∈ Finset.Icc 2 X`, consider the consecutive triple `(m^2 - 2, m^2 - 1, 
    `#(BigQuad) ≥ (1 / 2 + δ / 24) * X`, so pigeonhole yields arbitrarily large
    `m ∈ BigQuad ∩ NotPeak`.
 -/
+
+
+@[expose] public section
 
 namespace FormalConjecturesProofs.Erdos372
 

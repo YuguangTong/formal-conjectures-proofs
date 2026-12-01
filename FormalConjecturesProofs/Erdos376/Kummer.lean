@@ -10,10 +10,12 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import Mathlib.Data.Nat.Choose.Central
-import Mathlib.Data.Nat.Choose.Lucas
-import Mathlib.Data.Nat.Digits.Lemmas
-import Mathlib.Data.Nat.Prime.Factorial
+module
+
+public import Mathlib.Data.Nat.Choose.Central
+public import Mathlib.Data.Nat.Choose.Lucas
+public import Mathlib.Data.Nat.Digits.Lemmas
+public import Mathlib.Data.Nat.Prime.Factorial
 
 /-!
 # Kummer's Criterion for Central Binomial Coefficients
@@ -33,6 +35,9 @@ This file provides reusable Kummer-criterion lemmas for central binomial coeffic
 * Base-`b` digit helpers for powers `b ^ k`, shifts `a * b ^ k`, and block decompositions
   `a * b ^ k + r` with `r < b ^ k`.
 -/
+
+
+@[expose] public section
 
 namespace FormalConjecturesProofs.Erdos376
 

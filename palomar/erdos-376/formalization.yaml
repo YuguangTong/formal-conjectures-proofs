@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 376 (Two-Prime Variant): Central Binomial Coefficients Coprime to pq"
+  description: >-
+    A complete Lean 4 formalization of Theorem 1 of Erdős, Graham, Ruzsa, and Straus (1975):
+    for any two odd primes p and q, there are infinitely many natural numbers n such that the
+    central binomial coefficient (2n choose n) is coprime to p * q. This is the solved two-prime
+    variant of Erdős Problem 376 (the three-prime case p * q * r = 105 remains open). The proof
+    combines Kummer's carry-free digit criterion (proved via Lucas's theorem) with an elementary
+    discrete gap-lemma construction over ℕ producing infinitely many integers whose base-p and
+    base-q digits simultaneously satisfy 2 * d < p and 2 * d < q.
+  authors:
+    - "Yuguang Tong"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuguang Tong"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11B65"
+    - "11A05"
+
+sources:
+  - title: "On the prime factors of (2n choose n)"
+    authors:
+      - "Paul Erdős"
+      - "Ronald L. Graham"
+      - "Imre Z. Ruzsa"
+      - "Ernst G. Straus"
+    id: "https://doi.org/10.1090/S0025-5718-1975-0369288-3"
+    type: "paper"
+    location: "Mathematics of Computation, 29(129):83–92, 1975"
+    relationship: "formalizes"
+    note: "Formalizes Theorem 1 (the two-prime case for any two odd primes p and q)."
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem #376"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "Thomas Bloom"
+        role: "editor"
+    id: "https://www.erdosproblems.com/376"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/376"
+    relationship: "background"
+    note: "Open-problem entry recording both the open three-prime question (coprime to 105) and the solved two-prime variant."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/376.lean"
+    relationship: "builds-on"
+    note: "Proves the exact statement Erdos376.erdos_376.variants.prime from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Formalizes the complete two-prime theorem (Theorem 1 of EGRS75) for all odd primes p and q
+    (including p = q). Does not formalize the open three-prime conjecture (coprime to 105) or
+    the quantitative density results in EGRS75.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4"
+        - "Claude Opus 5.5 High"
+      framework: "Antigravity"
+      tool_setup: >-
+        Formal proof authored in Lean 4 using Gemini 4 in Antigravity and independently audited
+        and verified using Claude Opus 5.5 High and Lean 4 kernel checks (lake --wfail build,
+        #print axioms).
+      cost:
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Iterative Lean 4 proof development with automated kernel verification and peer audit."
+  notes: >-
+    Proof written with Gemini 4 in Antigravity and independently audited with Claude Opus 5.5 High.
+
+fidelity:
+  divergences: >-
+    None known. The statement matches both Theorem 1 of EGRS75 (for all odd primes p and q) and
+    the upstream formalization Erdos376.erdos_376.variants.prime in formal-conjectures verbatim.
+    The simultaneous small-digit construction is formalized via a self-contained elementary
+    discrete gap lemma over ℕ rather than real-valued Cantor-set arithmetic, proving the exact
+    same simultaneous base-p and base-q digit bound.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 High (automated audit)"
+  notes: >-
+    Statement equivalence with formal-conjectures verified definitionally (rfl in the root repo);
+    zero sorry, zero native_decide, standard three axioms only, clean lake --wfail build.
+
+alignment:
+  namespace: "Erdos376"
+  statements:
+    - source: "EGRS75 Theorem 1"
+      lean: "Erdos376.erdos_376.variants.prime"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement for any two odd primes p and q."
+
+acknowledgements: >-
+  Built on Mathlib4 and aligned with the problem statement in google-deepmind/formal-conjectures.

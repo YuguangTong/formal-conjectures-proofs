@@ -10,14 +10,16 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Data.Nat.Factorization.Induction
-import Mathlib.Data.Nat.Prime.Factorial
-import Mathlib.Data.ZMod.Basic
-import Mathlib.NumberTheory.Chebyshev
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+module
+
+public import FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Data.Nat.Factorization.Induction
+public import Mathlib.Data.Nat.Prime.Factorial
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 
 /-!
 # Helper Lemmas for `Nat.maxPrimeFac` (Erdős Problem 372)
@@ -27,6 +29,9 @@ This file provides reusable lemmas about `Nat.maxPrimeFac` (defined in
 upper-bound characterizations, divisibility monotonicity, product/power bounds, coprimality
 distinctness, and smoothness helpers.
 -/
+
+
+@[expose] public section
 
 namespace FormalConjecturesProofs.Erdos372
 

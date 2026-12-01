@@ -10,7 +10,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjectures.Arxiv.«2604.08040».Conjecture5_5
+module
+
+public import FormalConjectures.Arxiv.«2604.08040».Conjecture5_5
 
 /-!
 # Cyclic Subgroup Count of $A_5$
@@ -21,6 +23,9 @@ This file proves `Arxiv.«2604.08040».cyc_alternatingGroup_five` from
 The alternating group $A_5$ has exactly $32$ cyclic subgroups: the trivial subgroup,
 $15$ of order $2$, $10$ of order $3$, and $6$ of order $5$.
 -/
+
+
+@[expose] public section
 
 namespace FormalConjecturesProofs.Arxiv2604_08040
 

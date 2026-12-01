@@ -10,11 +10,13 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import Mathlib.NumberTheory.SelbergSieve
-import Mathlib.NumberTheory.Chebyshev
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import FormalConjecturesProofs.Erdos372.Lemmas
+module
+
+public import Mathlib.NumberTheory.SelbergSieve
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import FormalConjecturesProofs.Erdos372.Lemmas
 
 /-!
 # Erdős Problem 372 — Main Proof
@@ -22,6 +24,9 @@ import FormalConjecturesProofs.Erdos372.Lemmas
 This file implements the analytic and sieve steps of Balog's (2001) proof of Erdős Problem 372:
 there are infinitely many `n : ℕ` with `P(n) > P(n + 1) > P(n + 2)`, where `P(n) = n.maxPrimeFac`.
 -/
+
+
+@[expose] public section
 
 namespace FormalConjecturesProofs.Erdos372
 

@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 372 (Balog's Theorem): Infinitely Many Descending Triples of Largest Prime Factors"
+  description: >-
+    A complete Lean 4 formalization of Erdős Problem 372 (conjectured by Erdős and Pomerance and
+    proved by Antal Balog in 2001): letting P(n) denote the largest prime factor of n, there are
+    infinitely many natural numbers n such that P(n) > P(n + 1) > P(n + 2). The proof considers
+    consecutive triples (m^2 - 2, m^2 - 1, m^2) for m ∈ [2, X], combining a coprimality counting
+    bound for P(m) < P(m^2 - 1), an elementary Chebyshev and Mertens-type lower bound on
+    ∑ log P(m^2 - 2) over primes p ≡ ±1 (mod 8), and an upper bound via Mathlib's Selberg sieve
+    on the number of m ≤ X with P(m^2 - 2) > X^(2 - δ) to obtain arbitrarily large solutions by
+    pigeonhole.
+  authors:
+    - "Yuguang Tong"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuguang Tong"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11N25"
+    - "11N36"
+    - "11A51"
+
+sources:
+  - title: "On the largest prime factor of consecutive integers"
+    authors:
+      - "Antal Balog"
+    id: "https://doi.org/10.1006/jnth.2000.2584"
+    type: "paper"
+    location: "Journal of Number Theory, 87(2):220–231, 2001"
+    relationship: "formalizes"
+    note: >-
+      Formalizes the qualitative infinitude theorem P(n) > P(n + 1) > P(n + 2) for infinitely
+      many n (Erdős Problem 372) using the quadratic family (m^2 - 2, m^2 - 1, m^2) and Selberg
+      sieve method of Balog (2001).
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem #372"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "Carl Pomerance"
+        role: "problem-proposer"
+      - name: "Thomas Bloom"
+        role: "editor"
+    id: "https://www.erdosproblems.com/372"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/372"
+    relationship: "background"
+    note: "Open-problem archive entry for Erdős Problem 372 (solved by Balog 2001)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/372.lean"
+    relationship: "builds-on"
+    note: >-
+      Proves the exact statement Erdos372.erdos_372 from google-deepmind/formal-conjectures,
+      inlining the exact 1-line definition of Nat.maxPrimeFac from
+      FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac into Challenge.lean so Challenge depends
+      only on Mathlib.
+
+status:
+  scope: >-
+    Formalizes the complete qualitative infinitude theorem (Erdős Problem 372): there are
+    infinitely many n : ℕ with P(n) > P(n + 1) > P(n + 2). Does not separately state Balog's
+    explicit quantitative counting bound ≫ √x for n ≤ x as a top-level Challenge theorem, though
+    the proof constructs positive-proportion families of m ∈ [2, X] giving n = m^2 - 2 ≤ X^2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4"
+        - "Claude Opus 5.5 High"
+      framework: "Antigravity"
+      tool_setup: >-
+        Formal proof authored in Lean 4 using Gemini 4 in Antigravity and independently audited
+        and verified using Claude Opus 5.5 High and Lean 4 kernel checks (lake --wfail build,
+        #print axioms).
+      cost:
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Iterative Lean 4 proof development with automated kernel verification and peer audit."
+  notes: >-
+    Proof written with Gemini 4 in Antigravity and independently audited with Claude Opus 5.5 High.
+
+fidelity:
+  divergences: >-
+    The Challenge statement matches upstream Erdos372.erdos_372 in formal-conjectures verbatim
+    (including Nat.maxPrimeFac with junk values 0 for n = 0 and 1 for n = 1, which do not affect
+    infinitude since all constructed solutions have n ≥ 2). Balog (2001) proves the quantitative
+    lower bound ≫ √x for n ≤ x; here the top-level theorem states infinitude, matching Erdős
+    Problem 372 as formalized in formal-conjectures.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 High (automated audit)"
+  notes: >-
+    Statement equivalence with formal-conjectures verified definitionally (rfl in the root repo);
+    zero sorry, zero native_decide, standard three axioms only, clean lake --wfail build.
+
+alignment:
+  namespace: "Erdos372"
+  statements:
+    - source: "Balog (2001) / Erdős Problem 372"
+      lean: "Erdos372.erdos_372"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement matching _root_.Erdos372.erdos_372 in formal-conjectures."
+
+acknowledgements: >-
+  Built on Mathlib4 (including Mathlib.NumberTheory.SelbergSieve and Mathlib.NumberTheory.Chebyshev)
+  and aligned with the problem statement in google-deepmind/formal-conjectures.

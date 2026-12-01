@@ -10,7 +10,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjectures.ErdosProblems.«23»
+module
+
+public import FormalConjectures.ErdosProblems.«23»
 
 /-!
 # Erdős Problem 23 — Small Cases (`n = 1` and `blowupC5_tight`)
@@ -21,6 +23,9 @@ This file proves two test theorems from `FormalConjectures.ErdosProblems.«23»`
 2. `Erdos23.blowupC5_tight`: any bipartite subgraph of the balanced blow-up of $C_5$ with parts
    of size $n$ omits at least $n^2$ edges.
 -/
+
+
+@[expose] public section
 
 namespace FormalConjecturesProofs.Erdos23
 

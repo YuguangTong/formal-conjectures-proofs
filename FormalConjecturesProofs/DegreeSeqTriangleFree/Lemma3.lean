@@ -10,7 +10,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjectures.Paper.DegreeSequencesTriangleFree
+module
+
+public import FormalConjectures.Paper.DegreeSequencesTriangleFree
 
 /-!
 # Degree Sequences in Triangle-Free Graphs — Lemma 3
@@ -30,6 +32,9 @@ lower-triangular matrix `j ≤ i` and `J` is the all-ones block. Counting row an
 yields degrees in `[n + 1, 2n]` with multiplicity 3, `[2n + 1, 3n]` with multiplicity 2,
 and `[3n + 1, 4n]` with multiplicity 3, with minimum degree `n + 1` attained.
 -/
+
+
+@[expose] public section
 
 namespace FormalConjecturesProofs.DegreeSeqTriangleFree
 

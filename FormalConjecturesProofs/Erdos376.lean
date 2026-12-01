@@ -10,9 +10,11 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjectures.ErdosProblems.«376»
-import FormalConjecturesProofs.Erdos376.Kummer
-import FormalConjecturesProofs.Erdos376.Construction
+module
+
+public import FormalConjectures.ErdosProblems.«376»
+public import FormalConjecturesProofs.Erdos376.Kummer
+public import FormalConjecturesProofs.Erdos376.Construction
 
 /-!
 # Erdős Problem 376 (Two-Prime Variant)
@@ -31,6 +33,9 @@ central binomial coefficient `n.centralBinom = (2 * n).choose n` is coprime to `
 2. By `centralBinom_coprime_mul_of_digits_lt` (`FormalConjecturesProofs.Erdos376.Kummer`),
    every such `n` satisfies `n.centralBinom.Coprime (p * q)`.
 -/
+
+
+@[expose] public section
 
 namespace FormalConjecturesProofs.Erdos376
 

@@ -10,12 +10,13 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesProofs.Arxiv2604_08040.CycA5
-import FormalConjecturesProofs.DegreeSeqTriangleFree.Lemma3
-import FormalConjecturesProofs.Erdos23.SmallCases
-import FormalConjecturesProofs.Erdos372
-import FormalConjecturesProofs.Erdos376
+public import FormalConjecturesProofs.Arxiv2604_08040.CycA5
+public import FormalConjecturesProofs.DegreeSeqTriangleFree.Lemma3
+public import FormalConjecturesProofs.Erdos23.SmallCases
+public import FormalConjecturesProofs.Erdos372
+public import FormalConjecturesProofs.Erdos376
 
 /-!
 # Formal Conjectures Proofs

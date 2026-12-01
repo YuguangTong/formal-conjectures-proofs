@@ -10,8 +10,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesProofs.Erdos376.Kummer
-import Mathlib.Data.Set.Finite.Basic
+module
+
+public import FormalConjecturesProofs.Erdos376.Kummer
+public import Mathlib.Data.Set.Finite.Basic
 
 /-!
 # Simultaneous Small-Digit Construction (EGRS75 Theorem 1)
@@ -38,6 +40,9 @@ The proof is completely elementary over `ℕ` (a discrete Newhouse gap lemma):
   `u = 1, v = 0` (when `p ^ a ≤ halfPow q (b + 1)`) or `u = 0, v = 1` at `(a + 1, b + 1)`
   (when `halfPow q (b + 1) < p ^ a`, using `p ≥ 5`), giving a solution `n > N`.
 -/
+
+
+@[expose] public section
 
 namespace FormalConjecturesProofs.Erdos376
 

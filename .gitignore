@@ -1,5 +1,5 @@
-/.lake
-/lake-packages
+.lake/
+lake-packages/
 .DS_Store
 *.olean
 *.ilean
