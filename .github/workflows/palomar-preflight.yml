@@ -1,0 +1,36 @@
+name: Palomar Mechanical Preflight
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full 40-character commit SHA to preflight (defaults to HEAD)
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  preflight-erdos-376:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ inputs.commit || github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: pre376000001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"palomar/erdos-376","comparator_config_path":"palomar/erdos-376/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  preflight-erdos-372:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ inputs.commit || github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: pre372000001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"palomar/erdos-372","comparator_config_path":"palomar/erdos-372/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
