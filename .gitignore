@@ -1,0 +1,7 @@
+/.lake
+/lake-packages
+.DS_Store
+*.olean
+*.ilean
+*.trace
+*.log

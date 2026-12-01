@@ -1,0 +1,22 @@
+name = "formal_conjectures_proofs"
+keywords = ["math", "lean4", "formal-conjectures"]
+defaultTargets = ["FormalConjecturesProofs"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures.git"
+rev = "4b599b68087fb8e1720c03930e01ea5a1be1071c"
+
+[[lean_lib]]
+name = "FormalConjecturesProofs"
+globs = ["FormalConjecturesProofs.+"]
