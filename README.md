@@ -22,4 +22,4 @@ lake --wfail build
 
 | Problem | Upstream File | Proof Module | Status |
 | --- | --- | --- | --- |
-| *(coming soon)* | — | — | — |
+| Erdős 376 (`Erdos376.erdos_376.variants.prime`) | `FormalConjectures/ErdosProblems/376.lean` | `FormalConjecturesProofs/Erdos376.lean` | Proved |
