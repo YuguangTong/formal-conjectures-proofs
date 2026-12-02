@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Ben Green's Open Problem 3 (Franchi–Gowers–Yip 2026): Product-Free Open Subsets of [0, 1]"
+  description: >-
+    A complete Lean 4 formalization of Theorem 1.1 of Leonardo Franchi, W. T. Gowers, and Fredy
+    Yip (2026), resolving Ben Green's Open Problem 3: every open subset A ⊆ [0, 1] of Lebesgue
+    measure strictly greater than 1/3 contains elements x, y, z ∈ A with x * y = z. Following
+    Franchi–Gowers–Yip (arXiv:2607.06073), the proof reduces via inner approximation and the
+    logarithmic map to sum-free finite unions of closed intervals A ⊆ [1, ∞) with 1 ∈ A,
+    establishes a discrepancy-based off-diagonal sumset lower bound via balanced intervals, and
+    proves the distribution inequality F_A(u - 1) + F_A(u) + F_A(u + 1) ≤ u for all u ≥ 1.
+  authors:
+    - "Yuguang Tong"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuguang Tong"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "11B30"
+    - "11B75"
+    - "28A75"
+
+sources:
+  - title: "Product-free subsets of (0, 1)"
+    authors:
+      - "Leonardo Franchi"
+      - "W. T. Gowers"
+      - "Fredy Yip"
+    id: "https://arxiv.org/abs/2607.06073"
+    type: "paper"
+    location: "arXiv:2607.06073, 2026"
+    relationship: "formalizes"
+    note: "Formalizes Theorem 1.1 (Lebesgue measure bound 1/3 for open product-free subsets of [0, 1])."
+    author_endorsement: "not-contacted"
+  - title: "100 Open Problems (Problem 3)"
+    authors:
+      - "Ben Green"
+    id: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf"
+    type: "other"
+    location: "Section 3, Problem 3"
+    relationship: "background"
+    note: "Problem list posing Ben Green's Open Problem 3."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/3.lean"
+    relationship: "builds-on"
+    note: "Proves the exact statement Green3.green_3 from google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Formalizes the complete Theorem 1.1 for open subsets A ⊆ [0, 1] with Lebesgue measure > 1/3,
+    matching Green3.green_3 in formal-conjectures verbatim. Does not separately state the strict
+    inequality for open product-free sets (< 1/3 rather than ≤ 1/3) or measurable-set extensions
+    beyond open sets.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4"
+        - "Gemini 4 Neon High"
+      framework: "Antigravity"
+      tool_setup: >-
+        Formal proof authored in Lean 4 using Gemini 4 in Antigravity and independently audited
+        and verified using Gemini 4 Neon High and Lean 4 kernel checks (lake --wfail build,
+        #print axioms).
+      cost:
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Multi-agent Lean 4 proof development with automated kernel verification and independent audit."
+  notes: >-
+    Proof written with Gemini 4 in Antigravity and independently audited with Gemini 4 Neon High.
+
+fidelity:
+  divergences: >-
+    None known. The Challenge statement matches Green3.green_3 in formal-conjectures verbatim.
+    The proof follows the full discrepancy / balanced-interval sumset lower bound and rigidity
+    analysis of Franchi–Gowers–Yip (arXiv:2607.06073).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Gemini 4 Neon High (automated audit)"
+  notes: >-
+    Statement equivalence with formal-conjectures verified definitionally (rfl in the root repo);
+    zero sorry, zero native_decide, standard three axioms only, clean lake --wfail build.
+
+alignment:
+  namespace: "Green3"
+  statements:
+    - source: "Franchi–Gowers–Yip (2026) Theorem 1.1 / Ben Green's Open Problem 3"
+      lean: "Green3.green_3"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement matching _root_.Green3.green_3 in formal-conjectures."
+
+acknowledgements: >-
+  Built on Mathlib4 and aligned with the problem statement in google-deepmind/formal-conjectures.
