@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 800 (Alon 1994): Linear Ramsey Numbers for Graphs with No Adjacent High-Degree Vertices"
+  description: >-
+    A complete Lean 4 formalization of Erdős Problem 800 (posed by Burr and Erdős and proved by
+    Noga Alon in 1994): there exists an absolute constant C > 0 (specifically C = 12) such that
+    every finite graph G on n vertices with no two adjacent vertices of degree ≥ 3 satisfies
+    R(G, G) ≤ C * n. The proof decomposes G into a maximal independent set A containing all
+    vertices of degree ≥ 3 and outside vertices of degree ≤ 2, bounds the edge count of the
+    induced auxiliary graph on A by n, packs it into the complement of the triangle-free
+    low-common-neighborhood graph among high-degree vertices of the majority color in K_{12n},
+    and greedily extends the embedding to a monochromatic copy of G.
+  authors:
+    - "Yuguang Tong"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuguang Tong"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C55"
+    - "05D10"
+    - "05C35"
+
+sources:
+  - title: "Subdivided graphs have linear Ramsey numbers"
+    authors:
+      - "Noga Alon"
+    id: "https://doi.org/10.1002/jgt.3190180406"
+    type: "paper"
+    location: "Journal of Graph Theory, 18(4):343–347, 1994"
+    relationship: "formalizes"
+    note: "Formalizes Theorem 1.1 with explicit linear Ramsey bound R(G, G) ≤ 12n."
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem #800"
+    contributors:
+      - name: "Stefan A. Burr"
+        role: "problem-proposer"
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "Thomas Bloom"
+        role: "editor"
+    id: "https://www.erdosproblems.com/800"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/800"
+    relationship: "background"
+    note: "Open-problem archive entry for Erdős Problem 800 (solved by Alon 1994)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/800.lean"
+    relationship: "builds-on"
+    note: >-
+      Proves the exact statement Erdos800.erdos_800 from google-deepmind/formal-conjectures,
+      inlining SimpleGraph.graphRamsey and SimpleGraph.diagonalGraphRamsey from
+      FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey into Challenge.lean so
+      Challenge depends only on Mathlib.
+
+status:
+  scope: >-
+    Formalizes the complete theorem Erdos800.erdos_800 for all finite simple graphs G on n
+    vertices with no two adjacent vertices of degree ≥ 3, establishing R(G, G) ≤ 12n.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4"
+        - "Claude Opus 5.5 High"
+      framework: "Antigravity"
+      tool_setup: >-
+        Formal proof authored in Lean 4 using Gemini 4 in Antigravity and independently audited
+        and verified using Claude Opus 5.5 High and Lean 4 kernel checks (lake --wfail build,
+        #print axioms).
+      cost:
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Multi-agent Lean 4 proof development with automated kernel verification and peer audit."
+  notes: >-
+    Proof written with Gemini 4 in Antigravity and independently audited with Claude Opus 5.5 High.
+
+fidelity:
+  divergences: >-
+    None known. The Challenge statement matches Erdos800.erdos_800 in formal-conjectures verbatim.
+    The proof establishes the explicit constant C = 12 via an elementary greedy packing and
+    extension argument in K_{12n}.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 High (automated audit)"
+  notes: >-
+    Statement equivalence with formal-conjectures verified definitionally (rfl in the root repo);
+    zero sorry, zero native_decide, standard three axioms only, clean lake --wfail build.
+
+alignment:
+  namespace: "Erdos800"
+  statements:
+    - source: "Alon (1994) / Erdős Problem 800"
+      lean: "Erdos800.erdos_800"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement matching _root_.Erdos800.erdos_800 in formal-conjectures."
+
+acknowledgements: >-
+  Built on Mathlib4 and aligned with the problem statement in google-deepmind/formal-conjectures.
