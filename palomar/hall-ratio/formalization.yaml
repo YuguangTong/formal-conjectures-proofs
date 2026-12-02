@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of Harris's Hall Ratio Conjecture: Unbounded Ratio χ_f(G) / ρ(G)"
+  description: >-
+    A complete Lean 4 formalization disproving Harris's Hall ratio conjecture (first disproved
+    by Dvořák, Ossona de Mendez, and Wu in 2020 and independently by Blumenthal, Lidický,
+    Martin, Norin, Pfender, and Volec in 2022): for every real C, there exists a finite simple
+    graph G such that C * ρ(G) < χ_f(G), where ρ(G) is the Hall ratio and χ_f(G) is the
+    fractional chromatic number. The proof uses an elementary finite Erdős–Rényi vertex-deletion
+    construction to produce high-girth bounded-degree graphs with arbitrarily large ratio
+    |V(H)| / α(H), and takes their graph join to obtain χ_f(G) > Δ * K while bounding ρ(G) ≤ 4Δ.
+  authors:
+    - "Yuguang Tong"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuguang Tong"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C15"
+    - "05C72"
+    - "05C69"
+
+sources:
+  - title: "Counterexamples to a conjecture of Harris on Hall ratio"
+    authors:
+      - "Alexandr Blumenthal"
+      - "Bernard Lidický"
+      - "Ryan R. Martin"
+      - "Sergey Norin"
+      - "Florian Pfender"
+      - "Jan Volec"
+    id: "https://arxiv.org/abs/1811.11116"
+    type: "paper"
+    location: "SIAM Journal on Discrete Mathematics, 36(3):1678–1686, 2022"
+    relationship: "adapts"
+    note: >-
+      Adapts the graph-join counterexample architecture of BLMNPV22 Theorem 1, replacing the
+      asymptotic random-regular-graph black boxes with a self-contained finite Erdős–Rényi
+      first-moment and vertex-deletion construction.
+    author_endorsement: "not-contacted"
+  - title: "1-subdivisions, the fractional chromatic number and the Hall ratio"
+    authors:
+      - "Zdeněk Dvořák"
+      - "Patrice Ossona de Mendez"
+      - "He Wu"
+    id: "https://arxiv.org/abs/1812.07327"
+    type: "paper"
+    location: "Combinatorica, 40:759–774, 2020"
+    relationship: "background"
+    note: "Independent disproof of Harris's Hall ratio conjecture via 1-subdivisions."
+  - title: "Some results on chromatic number as a function of triangle count"
+    authors:
+      - "David G. Harris"
+    id: "https://doi.org/10.1137/17M1136243"
+    type: "paper"
+    location: "SIAM Journal on Discrete Mathematics, 33(1):546–563, 2019"
+    relationship: "background"
+    note: "Poses the Hall ratio conjecture (χ_f(G) ≤ C * ρ(G))."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/HallRatioConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Proves both HallRatioConjecture.hall_ratio_conjecture and
+      HallRatioConjecture.hall_ratio_conjecture.variants.unbounded from
+      google-deepmind/formal-conjectures, inlining the exact definitions of
+      SimpleGraph.fractionalChromaticNumber and HallRatioConjecture.hallRatio into Challenge.lean
+      so Challenge depends only on Mathlib.
+
+status:
+  scope: >-
+    Formalizes both the unbounded-ratio theorem (for every C : ℝ there exists a finite graph G
+    with C * ρ(G) < χ_f(G)) and its direct corollary disproving Harris's Hall ratio conjecture.
+    Does not separately formalize the trivial lower bound ρ(G) ≤ χ_f(G) or quantitative
+    dependence of χ_f(G) on ρ(G).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4"
+        - "Gemini 4 Neon High"
+      framework: "Antigravity"
+      tool_setup: >-
+        Formal proof authored in Lean 4 using Gemini 4 in Antigravity and independently audited
+        and verified using Gemini 4 Neon High and Lean 4 kernel checks (lake --wfail build,
+        #print axioms).
+      cost:
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Multi-agent Lean 4 proof development with automated kernel verification and independent audit."
+  notes: >-
+    Proof written with Gemini 4 in Antigravity and independently audited with Gemini 4 Neon High.
+
+fidelity:
+  divergences: >-
+    None known. Both compared statements match HallRatioConjecture.hall_ratio_conjecture and
+    HallRatioConjecture.hall_ratio_conjecture.variants.unbounded in formal-conjectures verbatim.
+    The proof adapts BLMNPV22's graph-join construction using a self-contained finite Erdős–Rényi
+    first-moment and deletion argument.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Gemini 4 Neon High (automated audit)"
+  notes: >-
+    Statement equivalence with formal-conjectures verified definitionally (rfl in the root repo);
+    zero sorry, zero native_decide, standard three axioms only, clean lake --wfail build.
+
+alignment:
+  namespace: "HallRatioConjecture"
+  statements:
+    - source: "BLMNPV22 Theorem 1 / Harris's Hall ratio conjecture (disproved)"
+      lean: "HallRatioConjecture.hall_ratio_conjecture"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement matching _root_.HallRatioConjecture.hall_ratio_conjecture."
+    - source: "BLMNPV22 Theorem 1 / DOW20 (unbounded ratio)"
+      lean: "HallRatioConjecture.hall_ratio_conjecture.variants.unbounded"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement matching _root_.HallRatioConjecture.hall_ratio_conjecture.variants.unbounded."
+
+acknowledgements: >-
+  Built on Mathlib4 and aligned with the problem statements in google-deepmind/formal-conjectures.
