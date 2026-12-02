@@ -17,6 +17,7 @@ public import FormalConjecturesProofs.DegreeSeqTriangleFree.Lemma3
 public import FormalConjecturesProofs.Erdos23.SmallCases
 public import FormalConjecturesProofs.Erdos372
 public import FormalConjecturesProofs.Erdos376
+public import FormalConjecturesProofs.Green3
 
 /-!
 # Formal Conjectures Proofs
