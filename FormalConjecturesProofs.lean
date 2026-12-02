@@ -19,6 +19,7 @@ public import FormalConjecturesProofs.Erdos372
 public import FormalConjecturesProofs.Erdos376
 public import FormalConjecturesProofs.Erdos800
 public import FormalConjecturesProofs.Green3
+public import FormalConjecturesProofs.HallRatio
 
 /-!
 # Formal Conjectures Proofs
