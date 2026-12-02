@@ -25,6 +25,7 @@ lake --wfail build
 | Erdős 376 (`Erdos376.erdos_376.variants.prime`) | `FormalConjectures/ErdosProblems/376.lean` | `FormalConjecturesProofs/Erdos376.lean` | Proved |
 | Erdős 372 (`_root_.Erdos372.erdos_372`) | `FormalConjectures/ErdosProblems/372.lean` | `FormalConjecturesProofs/Erdos372.lean` | Proved |
 | Ben Green's Open Problem 3 (`_root_.Green3.green_3`) | `FormalConjectures/GreensOpenProblems/3.lean` | `FormalConjecturesProofs/Green3.lean` | Proved |
+| Erdős 800 (`_root_.Erdos800.erdos_800`) | `FormalConjectures/ErdosProblems/800.lean` | `FormalConjecturesProofs/Erdos800.lean` | Proved |
 | Degree Sequences in Triangle-Free Graphs (`SimpleGraph.lemma3`) | `FormalConjectures/Paper/DegreeSequencesTriangleFree.lean` | `FormalConjecturesProofs/DegreeSeqTriangleFree/Lemma3.lean` | Proved |
 | arXiv:2604.08040 (`Arxiv.«2604.08040».cyc_alternatingGroup_five`) | `FormalConjectures/Arxiv/2604.08040/Conjecture5_5.lean` | `FormalConjecturesProofs/Arxiv2604_08040/CycA5.lean` | Proved |
 | Erdős 23 (`Erdos23.erdos_23.variants.n1`, `Erdos23.blowupC5_tight`) | `FormalConjectures/ErdosProblems/23.lean` | `FormalConjecturesProofs/Erdos23/SmallCases.lean` | Proved |
