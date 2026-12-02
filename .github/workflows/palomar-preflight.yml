@@ -9,7 +9,7 @@ on:
         default: ""
         type: string
       project:
-        description: Which project to preflight (all, erdos-376, erdos-372, green-3, erdos-800, hall-ratio)
+        description: Which project to preflight (all, erdos-376, erdos-372, green-3, erdos-800, hall-ratio, euclidean-ramsey-circle)
         required: false
         default: "all"
         type: string
@@ -77,3 +77,15 @@ jobs:
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"project_path":"palomar/hall-ratio","comparator_config_path":"palomar/hall-ratio/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  preflight-euclidean-ramsey-circle:
+    if: ${{ inputs.project == '' || inputs.project == 'all' || inputs.project == 'euclidean-ramsey-circle' }}
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ inputs.commit || github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: preerc000001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"palomar/euclidean-ramsey-circle","comparator_config_path":"palomar/euclidean-ramsey-circle/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

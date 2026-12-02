@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Euclidean Ramsey Configurations on a Circle (At Most Five Points)"
+  description: >-
+    A complete Lean 4 formalization of the theorem that every nonempty finite configuration of at
+    most five distinct points lying on a circle in ℝ² is Euclidean Ramsey: for every finite number
+    of colors r ≥ 2, there exists a dimension D ≥ 1 such that every r-coloring of ℝ^D contains a
+    monochromatic congruent copy of the configuration. Following the sufficiency pipeline of the
+    September 2026 preprint "A classification of finite Euclidean Ramsey configurations", the proof
+    combines quadratic interpolation on the circle, tensor certificates over ℝ ⊗_ℚ ℝ, flat m-adic
+    completion of Laurent polynomials, Gaussian smoothing via simultaneous diagonalization, an
+    Ellis–Numakura corner-group Hales–Jewett path criterion, and orbit-by-orbit coordinate
+    permutation averaging.
+  authors:
+    - "Yuguang Tong"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuguang Tong"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.MG"
+  msc2020:
+    - "05D10"
+    - "52C10"
+
+sources:
+  - title: "A classification of finite Euclidean Ramsey configurations"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-classification-of-finite-Euclidean-Ramsey-configurations-September-23-2026/paper.pdf"
+    type: "paper"
+    location: "Preprint, September 23, 2026 (Corollary 7.4 and Sections 3–6)"
+    relationship: "formalizes"
+    note: >-
+      Formalizes Corollary 7.4 (every nonempty configuration of at most five distinct points on a
+      circle in ℝ² is Euclidean Ramsey) via the self-contained sufficiency pipeline of Sections 3–6.
+    author_endorsement: "not-contacted"
+  - title: "Euclidean Ramsey theorems. I"
+    authors:
+      - "Paul Erdős"
+      - "Ronald L. Graham"
+      - "Peter Montgomery"
+      - "Bruce L. Rothschild"
+      - "Joel Spencer"
+      - "Ernst G. Straus"
+    id: "https://doi.org/10.1016/0097-3165(73)90011-3"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series A, 14(3):341–363, 1973"
+    relationship: "background"
+    note: "Foundational paper introducing Euclidean Ramsey theory and spherical configurations."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/EuclideanRamseyCircle.lean"
+    relationship: "builds-on"
+    note: >-
+      Proves the exact statement EuclideanRamseyCircle.at_most_five_circle_points_ramsey from
+      google-deepmind/formal-conjectures.
+
+status:
+  scope: >-
+    Formalizes the complete theorem for all 1 ≤ s ≤ 5 distinct points on a circle in ℝ²
+    (including singletons and radius-zero circles), matching
+    EuclideanRamseyCircle.at_most_five_circle_points_ramsey verbatim. Does not formalize the
+    general classification theorem for arbitrary finite configurations or necessity results.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4"
+        - "Gemini 4 Neon High"
+      framework: "Antigravity"
+      tool_setup: >-
+        Formal proof authored in Lean 4 using Gemini 4 in Antigravity and independently audited
+        and verified using Gemini 4 Neon High and Lean 4 kernel checks (lake --wfail build,
+        #print axioms).
+      cost:
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Multi-agent Lean 4 proof development with automated kernel verification and independent audit."
+  notes: >-
+    Proof written with Gemini 4 in Antigravity and independently audited with Gemini 4 Neon High.
+
+fidelity:
+  divergences: >-
+    None known. The Challenge statement matches
+    EuclideanRamseyCircle.at_most_five_circle_points_ramsey in formal-conjectures verbatim.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Gemini 4 Neon High (automated audit)"
+  notes: >-
+    Statement equivalence with formal-conjectures verified definitionally (rfl in the root repo);
+    zero sorry, zero native_decide, standard three axioms only, clean lake --wfail build.
+
+alignment:
+  namespace: "EuclideanRamseyCircle"
+  statements:
+    - source: "Corollary 7.4 (at most five circle points are Euclidean Ramsey)"
+      lean: "EuclideanRamseyCircle.at_most_five_circle_points_ramsey"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement matching _root_.EuclideanRamseyCircle.at_most_five_circle_points_ramsey."
+
+acknowledgements: >-
+  Built on Mathlib4 and aligned with the problem statement in google-deepmind/formal-conjectures.
