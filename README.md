@@ -28,6 +28,7 @@ lake --wfail build
 | Erdős 800 (`_root_.Erdos800.erdos_800`) | `FormalConjectures/ErdosProblems/800.lean` | `FormalConjecturesProofs/Erdos800.lean` | Proved |
 | Hall Ratio Conjecture (`_root_.HallRatioConjecture.hall_ratio_conjecture`, `...variants.unbounded`) | `FormalConjectures/Paper/HallRatioConjecture.lean` | `FormalConjecturesProofs/HallRatio.lean` | Disproved |
 | Euclidean Ramsey ≤ 5 Circle Points (`_root_.EuclideanRamseyCircle.at_most_five_circle_points_ramsey`) | `FormalConjectures/Paper/EuclideanRamseyCircle.lean` | `FormalConjecturesProofs/EuclideanRamseyCircle.lean` | Proved |
+| Kaplansky / Promislow Group (`_root_.Kaplansky.promislow_group_is_torsionfree`) | `FormalConjectures/Wikipedia/Kaplansky.lean` | `FormalConjecturesProofs/Kaplansky/PromislowTorsionFree.lean` | Proved |
 | Degree Sequences in Triangle-Free Graphs (`SimpleGraph.lemma3`) | `FormalConjectures/Paper/DegreeSequencesTriangleFree.lean` | `FormalConjecturesProofs/DegreeSeqTriangleFree/Lemma3.lean` | Proved |
 | arXiv:2604.08040 (`Arxiv.«2604.08040».cyc_alternatingGroup_five`) | `FormalConjectures/Arxiv/2604.08040/Conjecture5_5.lean` | `FormalConjecturesProofs/Arxiv2604_08040/CycA5.lean` | Proved |
 | Erdős 23 (`Erdos23.erdos_23.variants.n1`, `Erdos23.blowupC5_tight`) | `FormalConjectures/ErdosProblems/23.lean` | `FormalConjecturesProofs/Erdos23/SmallCases.lean` | Proved |

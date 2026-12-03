@@ -21,6 +21,7 @@ public import FormalConjecturesProofs.Erdos800
 public import FormalConjecturesProofs.EuclideanRamseyCircle
 public import FormalConjecturesProofs.Green3
 public import FormalConjecturesProofs.HallRatio
+public import FormalConjecturesProofs.Kaplansky.PromislowTorsionFree
 
 /-!
 # Formal Conjectures Proofs
